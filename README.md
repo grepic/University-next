@@ -53,6 +53,9 @@ GA4 after consent, redirects from the old site.
 | `wordpress` | `wp-json/wp/v2/<type>` (meta `uni_<key>`), `wp-json/uni/v1/…` |
 | `drupal` | JSON:API `jsonapi/node/<type>` (fields `field_<type>_<key>`), `api/uni/…` |
 
+On Drupal, apply the `uni_headless` recipe (`drush recipe ../recipes/uni_headless`:
+core JSON:API, read-only).
+
 ## Run
 
 ```bash
