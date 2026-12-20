@@ -10,6 +10,7 @@ Legenda: **WP** = University-wordpress, **D** = University-drupal, **N** = Unive
 
 ### Hotovo
 - [x] Designy: 4 přepínatelné designy se stejným HTML (20. 12.) – WordPress: Vzhled → Editor → Styly; Drupal: Vzhled → Nastavení → Design (recepty volí výchozí); Next: UNI_THEME. Barvy jsou v Next themes.css, do WP a Drupalu je převádí tools/designs.py (kopie ve složce grepic-sablony/tools), kontrast WCAG AA hlídají testy.
+- [x] Automatické SEO (20. 12.): popisek z textu, Open Graph a X karty, obrázek ke sdílení /og z titulku v barvách designu, drobečková navigace, AVIF/WebP pro obrázky
 - [x] Obory a programy s Apply / Request info / Visit, odkaz do katalogu, termín přihlášky – WP, D, N
 - [x] Vyhledávač programů: úroveň, forma, fakulta, oblast zájmu, kampus, klíčové slovo, bez JavaScriptu – WP, D, N
 - [x] Katalog předmětů, centra a kliniky, profily vyučujících, „Find an expert“ pro média – WP, D, N

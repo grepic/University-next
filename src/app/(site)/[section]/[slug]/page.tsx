@@ -9,7 +9,7 @@ import { siteConfig } from '@/lib/config';
 import { t } from '@/lib/i18n';
 import { i18n, localSource } from '@/lib/lang';
 import { followRedirect } from '@/lib/moved';
-import { absUrl, pageMeta } from '@/lib/seo';
+import { absUrl, breadcrumbLd, itemDescription, pageMeta } from '@/lib/seo';
 
 export const revalidate = 300;
 
@@ -27,7 +27,14 @@ async function load(params: Props['params']) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await load(params);
-  return found ? pageMeta(`/${found.section.path}/${found.item.slug}`, found.item.title, found.item.summary) : {};
+  if (!found) return {};
+  const { section, item } = found;
+  const lang = (await i18n()).lang;
+  return pageMeta(`/${section.path}/${item.slug}`, item.title, itemDescription(item.summary, item.bodyHtml), item.fields.image || undefined, {
+    label: t(lang, `section.${section.path}`),
+    imageAlt: item.fields.image_alt || item.fields.alt || undefined,
+    ...(section.schema === 'NewsArticle' ? { article: { published: item.published } } : {}),
+  });
 }
 
 export default async function DetailPage({ params }: Props) {
@@ -44,6 +51,7 @@ export default async function DetailPage({ params }: Props) {
   return (
     <div className="wrap">
       <JsonLd data={jsonLd(item, section, url)} />
+      <JsonLd data={breadcrumbLd([[t(lang, 'home'), absUrl(lang, '/')], [t(lang, `section.${section.path}`), absUrl(lang, `/${section.path}`)], [item.title, url]])} />
       <header className="page-head">
         <nav className="breadcrumb" aria-label={t(lang, 'breadcrumb')}>
           <Link href={lp('/')}>{t(lang, 'home')}</Link> / <Link href={lp(`/${section.path}`)}>{t(lang, `section.${section.path}`)}</Link>
