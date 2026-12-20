@@ -1,0 +1,29 @@
+{
+  "name": "university-next",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Server-rendered Next.js frontend for the uni-wordpress and university-drupal starters, with four switchable designs.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^5.1.2"
+  }
+}

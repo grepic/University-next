@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    env:
+      UNI_LANGUAGES: en,es
+      NEXT_TELEMETRY_DISABLED: 1
+      UNI_SOURCE: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Smoke test the built site
+        run: |
+          npx next start -p 3000 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ > /dev/null && break; sleep 1; done
+          for p in / /degrees "/degrees?format=online&level=certificate" /degrees/juris-doctor /courses /centers /academic-calendar /disclosures /consumer-information /find-a-program /find-an-expert /experts /for/future-students /for/parents-and-families /request-information /request-status /services /services/apply /news /events /directory /directory/dr-ana-reyes /designs /preview/civic-clear /preview/destination /preview/institutional /preview/business-hub "/search?q=nursing" /es /es/degrees /es/academic-calendar /events/feed.xml /llms.txt /map; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000$p")
+            echo "$code $p"; test "$code" = 200
+          done
+          curl -s http://localhost:3000/ | grep -q 'Get email updates'
+          curl -s http://localhost:3000/ | grep -q 'Find a program'
+          curl -s "http://localhost:3000/degrees?format=online" | grep -q 'Programs found: 1'
+          curl -s http://localhost:3000/consumer-information | grep -q 'Clery Act'
+          curl -s http://localhost:3000/request-information | grep -q 'name="start_term"'
+          curl -s http://localhost:3000/es/events | grep -q '<html lang="es"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/en/events)" = 308
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/no-such-page)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/for/no-such-audience)" = 404
