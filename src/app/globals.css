@@ -195,3 +195,36 @@ body { margin: 0; }
 .disclosures section { margin-bottom: 1.5rem; }
 .disclosures ul, .experts { list-style: none; padding: 0; }
 .disclosures li, .experts li { padding: .4rem 0; border-bottom: 1px solid var(--border, #d1d5db); }
+.k-root .k-footer .inline-form input { background: transparent; color: var(--footer-fg); }
+.k-root .k-footer .button { background: var(--footer-fg); color: var(--footer-bg); }
+.k-root .tags a { color: inherit; text-decoration: none; }
+.k-root .tags a[aria-current] { font-weight: 800; text-decoration: underline; }
+.k-root .k-card { padding: 0; gap: 0; box-shadow: none; }
+.k-root .k-card.k-card-body, .k-root .k-card > .k-card-body:only-child { padding: 1.5rem; }
+.k-root .k-hero { padding: 0; }
+.k-root .k-hero p.k-lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
+.k-root .k-footer { padding-bottom: 0; margin-top: 0; }
+.k-root .k-stats ul { text-align: left; }
+.k-root .k-stats strong { color: var(--footer-fg); }
+.k-root .k-search { max-width: 36rem; }
+
+/* Inner pages with the modern skin */
+.k-root .page-head { padding: clamp(2.5rem, 6vw, 4rem) 0 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.k-root .page-head h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+.k-root .k-footer .newsletter label, .k-root .k-footer .newsletter p { color: var(--footer-fg); }
+.k-root .k-footer .inline-form input { background: transparent; color: var(--footer-fg); }
+.k-root .k-footer .button { background: var(--footer-fg); color: var(--footer-bg); }
+.k-root .tags a { color: inherit; text-decoration: none; }
+.k-root .tags a[aria-current] { font-weight: 800; text-decoration: underline; }
+.k-root .k-card { padding: 0; gap: 0; box-shadow: none; }
+.k-root .k-card.k-card-body, .k-root .k-card > .k-card-body:only-child { padding: 1.5rem; }
+.k-root .k-hero { padding: 0; }
+.k-root .k-hero p.k-lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
+.k-root .k-footer { padding-bottom: 0; margin-top: 0; }
+.k-root .k-stats ul { text-align: left; }
+.k-root .k-stats strong { color: var(--footer-fg); }
+.k-root .k-search { max-width: 36rem; }
+.k-root .program-finder { background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--k-radius) * 1.5); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 18px 40px rgba(15, 23, 42, .08); margin: 0; gap: 1rem 1.25rem; }
+.k-root .program-finder label { font-weight: 700; font-size: .9rem; }
+.k-root .program-finder input, .k-root .program-finder select { min-height: 48px; border: 1px solid var(--border-strong); border-radius: var(--k-radius); padding: .5rem .85rem; background: var(--bg); color: var(--fg); }
+.k-root .program-finder button { min-height: 48px; border-radius: 999px; }

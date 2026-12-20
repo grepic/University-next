@@ -13,7 +13,7 @@ export async function Frame({ theme, name, sections, children, before }: {
   const lang = await currentLang();
   const alerts = await (await localSource()).alerts();
   return (
-    <div className="theme-root" data-theme={theme}>
+    <div className="theme-root k-root" data-theme={theme}>
       <a className="skip-link" href="#main">{t(lang, 'skip')}</a>
       {before}
       <AlertBar alerts={alerts} />

@@ -143,7 +143,7 @@ export default async function SectionPage({ params, searchParams }: Props) {
           ))}
         </ol>
       ) : items.length ? (
-        <div className="grid" style={{ paddingBottom: '3rem' }}>
+        <div className="grid k-cards" style={{ paddingBottom: '3rem' }}>
           {items.map((i) => <ItemCard key={i.id} item={i} section={section} />)}
         </div>
       ) : (

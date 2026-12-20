@@ -4,6 +4,7 @@ import { currentLang } from '@/lib/lang';
 import { siteUrl } from '@/lib/seo';
 import './globals.css';
 import './themes.css';
+import './skin.css';
 
 const config = siteConfig();
 

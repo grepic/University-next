@@ -306,6 +306,22 @@ const T = {
   'field.website': ['Website', 'Sitio web'],
   'field.year': ['Year', 'Año'],
   'field.zoning': ['Zoning', 'Zonificación'],
+  'k.official': ['Official website of {x}', 'Sitio web oficial de {x}'],
+  'k.popular': ['Popular:', 'Populares:'],
+  'k.viewAll': ['View all', 'Ver todo'],
+  'k.latest': ['News and stories', 'Noticias e historias'],
+  'k.upcoming': ['Upcoming events', 'Próximos eventos'],
+  'k.explore': ['Study', 'Estudiar'],
+  'k.about': ['University', 'Universidad'],
+  'k.connect': ['Stay connected', 'Manténgase informado'],
+  'k.departmentsText': ['Find the office you need, with contacts and opening hours.', 'Encuentre la oficina que necesita, con contactos y horarios.'],
+  'k.heroTitle': ['Learn here. Lead anywhere.', 'Aprenda aquí. Lidere en cualquier lugar.'],
+  'k.campusTitle': ['Find your people at {x}', 'Encuentre su comunidad en {x}'],
+  'k.researchTitle': ['Research that changes what is possible', 'Investigación que cambia lo posible'],
+  'k.finderText': ['Search majors, minors, certificates and graduate programs by level, format and area.', 'Busque carreras, menores, certificados y posgrados por nivel, modalidad y área.'],
+  'k.pathsTitle': ['Where do you want to start?', '¿Por dónde quiere empezar?'],
+  'k.visitText': ['Walk the quad, sit in on a class and meet students. Tours run every weekday.', 'Recorra el campus, asista a una clase y conozca a estudiantes. Hay visitas todos los días hábiles.'],
+  'k.visit': ['Visit campus', 'Visite el campus'],
 } satisfies Record<string, Entry>;
 
 /** An interface text in a language; {x} is replaced by the value. */

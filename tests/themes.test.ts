@@ -33,6 +33,8 @@ const PAIRS: Array<[string, string]> = [
   ['fg', 'bg'], ['heading', 'bg'], ['muted', 'bg'], ['link', 'bg'], ['fg', 'surface'], ['muted', 'surface-alt'],
   ['accent-fg', 'accent'], ['accent-fg', 'accent-hover'], ['header-fg', 'header-bg'], ['hero-fg', 'hero-bg'],
   ['task-fg', 'task-bg'], ['task-fg', 'task-hover-bg'], ['tag-fg', 'tag-bg'], ['footer-fg', 'footer-bg'],
+  // Card and band text in the modern skin (k-*).
+  ['heading', 'surface'], ['link', 'surface'], ['muted', 'surface'], ['heading', 'surface-alt'], ['fg', 'surface-alt'], ['link', 'surface-alt'],
   ['alert-emergency-fg', 'alert-emergency-bg'], ['alert-warning-fg', 'alert-warning-bg'], ['alert-info-fg', 'alert-info-bg'],
 ];
 

@@ -29,8 +29,8 @@ export function QuickLinks({ links, lang }: { links: QuickLink[]; lang: Lang }) 
 export function Stats({ items, lang }: { items: Array<{ value: string; label: string; link?: string }>; lang: Lang }) {
   if (!items.length) return null;
   return (
-    <section className="stats-band" aria-label={t(lang, 'byNumbers')}>
-      <div className="wrap">
+    <section className="k-stats stats-band" aria-label={t(lang, 'byNumbers')}>
+      <div className="k-wrap">
         <ul>
           {items.map((s) => (
             <li key={s.label}>
